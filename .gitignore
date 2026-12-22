@@ -24,3 +24,9 @@ lib-src/zipios++/compile
 lib-src/tinygettext/libtinygettext.a
 CMakeLists.txt.user
 .DS_Store
+
+# Web build
+/web/.emsdk/
+/web/.build/
+/web/dist/
+/dist/

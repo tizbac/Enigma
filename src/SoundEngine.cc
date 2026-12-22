@@ -237,7 +237,11 @@ bool SoundEngine_SDL::init()
         const SDL_version* vi = Mix_Linked_Version();
         Log <<  ecl::strf("SDL_mixer Version: %u.%u.%u\n", vi->major, vi->minor, vi->patch);
 #ifdef SDL_MIX_INIT
+#ifdef __EMSCRIPTEN__
+        int mix_flags = MIX_INIT_OGG;
+#else
         int mix_flags = MIX_INIT_OGG | MIX_INIT_MOD;
+#endif
         if ((Mix_Init(mix_flags) & mix_flags) != mix_flags) {
             Log << ecl::strf( "Couldn't initialize SDL_mixer: %s\n", Mix_GetError());
             return false;

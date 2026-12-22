@@ -227,6 +227,9 @@ void Client::handle_events() {
                 show_menu(false);
             } else if (e.window.event == SDL_WINDOWEVENT_EXPOSED) {
                 display::RedrawAll(video_engine->GetScreen());
+            } else if (e.window.event == SDL_WINDOWEVENT_RESIZED) {
+                video_engine->Resize(e.window.data1, e.window.data2);
+                display::RedrawAll(video_engine->GetScreen());
             }
             break;
         }
@@ -257,6 +260,9 @@ void Client::handle_events_teatime() {
                 // !video::IsFullScreen() as an additional check - necessary?
                 show_menu(false);
             } else if (e.window.event == SDL_WINDOWEVENT_EXPOSED) {
+                display::RedrawAll(video_engine->GetScreen());
+            } else if (e.window.event == SDL_WINDOWEVENT_RESIZED) {
+                video_engine->Resize(e.window.data1, e.window.data2);
                 display::RedrawAll(video_engine->GetScreen());
             }
             break;

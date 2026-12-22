@@ -29,7 +29,9 @@
 #ifdef HAVE_DIRENT_H
     #include <dirent.h>
 #endif
+#ifndef __EMSCRIPTEN__
 #include <curl/curl.h>
+#endif
 #include <fstream>
 #include <ios>
 #include <sstream>
@@ -337,6 +339,7 @@ bool Copyfile(const std::string& fromPath, const std::string& toPath) {
     return !ofs.fail();
 }
 
+#ifndef __EMSCRIPTEN__
 CURL* easycurl;
 
 bool InitCurl() {
@@ -372,5 +375,18 @@ void Downloadfile(const std::string& url, ByteVec& dst) {
     ASSERT(curl_easy_perform(easycurl) == CURLE_OK, XLevelLoading,
             ("Curl download error on '" + url + "'").c_str());
 }
+#else
+bool InitCurl() {
+    return true;
+}
+
+void ShutdownCurl() {
+}
+
+void Downloadfile(const std::string& url, ByteVec& dst) {
+    Log << "Download not supported in web build: " << url << "\n";
+    throw XLevelLoading("Downloads are not supported in the web build: " + url);
+}
+#endif
 
 } // namespace enigma
